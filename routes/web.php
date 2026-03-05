@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\StudentController;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -27,4 +28,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update');
 });
 
+Route::get('/students', [StudentController::class, 'index']);
+Route::get('/students/data', [StudentController::class, 'getstudents'])->name('students.data');
+
 require __DIR__.'/auth.php';
+    
