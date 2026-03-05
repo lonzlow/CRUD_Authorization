@@ -53,5 +53,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('delete-pet', function (User $user, Pet $pet){
             return $pet->user_id === $user->id;
         });
+
+        //this is for the pet list page, where you can see all pets, but only edit/delete your own pets
     }
 }
