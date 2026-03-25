@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of users (Admin only)
-     */
+
+    // Display listing of users (Admin only)
+    
     public function index()
     {
         Gate::authorize('manage-users');
@@ -20,27 +20,25 @@ class UserController extends Controller
         return view('users.index', compact('users'));
     }
 
-    /**
-     * Show the form for editing user role
-     */
+    //Show the form for editing user role
+    
     public function edit(User $user)
     {
         Gate::authorize('manage-users');
 
-        $roles = ['admin', 'doctor', 'owner', 'guest'];
+        $roles = ['admin', 'manager', 'student', 'guest'];
 
         return view('users.edit', compact('user', 'roles'));
     }
 
-    /**
-     * Update user role
-     */
+    // Update user role
+
     public function update(Request $request, User $user)
     {
         Gate::authorize('manage-users');
 
         $validated = $request->validate([
-            'role' => 'required|in:admin,doctor,owner,guest',
+            'role' => 'required|in:admin,manager,student,guest',
         ]);
 
         $user->update($validated);

@@ -15,11 +15,9 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    
-                    <x-nav-link :href="route('pets.index')" :active="request()->routeIs('pets.*')">
-                        {{ __('Pets') }}
+                    <x-nav-link :href="route('students.index')" :active="request()->routeIs('students.*')">
+                        {{ __('Students') }}
                     </x-nav-link>
-                    
                     @can('manage-users')
                         <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
                             {{ __('Manage Users') }}
@@ -33,17 +31,7 @@
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>
-                                <span>{{ Auth::user()->name }}</span>
-                                <span class="ms-1 px-2 py-0.5 text-xs rounded-full 
-                                    @if(Auth::user()->isAdmin()) bg-red-100 text-red-700
-                                    @elseif(Auth::user()->isDoctor()) bg-blue-100 text-blue-700
-                                    @elseif(Auth::user()->isOwner()) bg-green-100 text-green-700
-                                    @else bg-gray-100 text-gray-700
-                                    @endif">
-                                    {{ ucfirst(Auth::user()->role) }}
-                                </span>
-                            </div>
+                            <div>{{ Auth::user()->name }} ({{ Auth::user()->role ?? 'User' }})</div>
 
                             <div class="ms-1">
                                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -90,11 +78,9 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            
-            <x-responsive-nav-link :href="route('pets.index')" :active="request()->routeIs('pets.*')">
-                {{ __('Pets') }}
+            <x-responsive-nav-link :href="route('students.index')" :active="request()->routeIs('students.*')">
+                {{ __('Students') }}
             </x-responsive-nav-link>
-            
             @can('manage-users')
                 <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
                     {{ __('Manage Users') }}
@@ -105,18 +91,8 @@
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
             <div class="px-4">
-                <div class="font-medium text-base text-gray-800">
-                    {{ Auth::user()->name }}
-                    <span class="ms-2 px-2 py-0.5 text-xs rounded-full 
-                        @if(Auth::user()->isAdmin()) bg-red-100 text-red-700
-                        @elseif(Auth::user()->isDoctor()) bg-blue-100 text-blue-700
-                        @elseif(Auth::user()->isOwner()) bg-green-100 text-green-700
-                        @else bg-gray-100 text-gray-700
-                        @endif">
-                        {{ ucfirst(Auth::user()->role) }}
-                    </span>
-                </div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->role ?? 'User' }}</div>
             </div>
 
             <div class="mt-3 space-y-1">

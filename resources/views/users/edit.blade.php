@@ -37,8 +37,8 @@
                                 </label>
                                 <span class="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full 
                                     @if($user->isAdmin()) bg-red-100 text-red-800
-                                    @elseif($user->isDoctor()) bg-blue-100 text-blue-800
-                                    @elseif($user->isOwner()) bg-green-100 text-green-800
+                                    @elseif($user->isManager()) bg-blue-100 text-blue-800
+                                    @elseif($user->isStudent()) bg-green-100 text-green-800
                                     @else bg-gray-100 text-gray-800
                                     @endif">
                                     {{ ucfirst($user->role) }}
@@ -68,9 +68,9 @@
                             <h4 class="text-sm font-semibold text-gray-700 mb-2">Role Permissions:</h4>
                             <ul class="text-sm text-gray-600 space-y-1">
                                 <li><strong>Admin:</strong> Full access to everything including user management</li>
-                                <li><strong>Doctor:</strong> Can view all pets and update medical records</li>
-                                <li><strong>Owner:</strong> Can register and manage their own pets</li>
-                                <li><strong>Guest:</strong> Can only view pets, no modifications</li>
+                                <li><strong>Manager:</strong> Can create and update students</li>
+                                <li><strong>Student:</strong> Can view student records</li>
+                                <li><strong>Guest:</strong> Can view student records only</li>
                             </ul>
                         </div>
 

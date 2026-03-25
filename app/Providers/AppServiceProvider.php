@@ -5,7 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use App\Models\User;
-use App\Models\Pet;
+use App\Models\Student;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,37 +23,19 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //Admin can do everything
-        Gate::before(function(User $user){
-            if ($user->isAdmin()) return true;
+        Gate::before(function (?User $user) {
+            return $user?->isAdmin() ? true : null;
         });
 
         // User Management Gate
-        Gate::define('manage-users', function (User $user){
-            return $user->isAdmin();
-        });
+        Gate::define('manage-users', fn (User $user) => $user->isAdmin());
 
-        //Pet Gates
-        Gate::define('viewAny-pet', function (User $user){
-            return true; 
-        });
+        //Student Gates
+        Gate::define('viewAny-student', fn (?User $user) => true);
+        Gate::define('view-student', fn (?User $user, Student $student) => true);
 
-        //This is a page for a specific pet
-        Gate::define('view-pet', function (User $user, Pet $pet){
-            return true; 
-        });
-
-        Gate::define('create-pet', function (User $user){
-            return $user->isOwner();
-        });
-
-        Gate::define('update-pet', function (User $user, Pet $pet){
-            return $user->isDoctor() || $pet->user_id === $user->id;
-        });
-
-        Gate::define('delete-pet', function (User $user, Pet $pet){
-            return $pet->user_id === $user->id;
-        });
-
-        //this is for the pet list page, where you can see all pets, but only edit/delete your own pets
+        Gate::define('create-student', fn (User $user) => $user->isManager());
+        Gate::define('update-student', fn (User $user) => $user->isManager());
+        Gate::define('delete-student', fn (User $user) => $user->isAdmin());
     }
 }

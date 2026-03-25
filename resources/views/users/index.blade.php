@@ -34,8 +34,8 @@
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
                                                 @if($user->isAdmin()) bg-red-100 text-red-800
-                                                @elseif($user->isDoctor()) bg-blue-100 text-blue-800
-                                                @elseif($user->isOwner()) bg-green-100 text-green-800
+                                                @elseif($user->isManager()) bg-blue-100 text-blue-800
+                                                @elseif($user->isStudent()) bg-green-100 text-green-800
                                                 @else bg-gray-100 text-gray-800
                                                 @endif">
                                                 {{ ucfirst($user->role) }}

@@ -47,24 +47,18 @@ class User extends Authenticatable
         ];
     }
 
-    //relationship ng user sa pets
-
-    public function pets(){
-        return $this->hasMany(Pet::class);
-    }
-
     //getter methods para maavoid yung typos kunware 'stndnt'
 
     public function isAdmin(): bool {
         return $this->role === 'admin';
     }
 
-    public function isDoctor(): bool {
-        return $this->role === 'doctor';
+    public function isManager(): bool {
+        return $this->role === 'manager';
     }
 
-    public function isOwner(): bool {
-        return $this->role === 'owner';
+    public function isStudent(): bool {
+        return $this->role === 'student';
     }
 
     public function isGuest(): bool {
